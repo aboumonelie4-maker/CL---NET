@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Questions fréquentes sur JFEJ School : comptes, fonctionnalités et fonctionnement technique.">
+  <title>FAQ interactive - JFEJ School</title>
+  <link rel="stylesheet" href="../CSS/faq.css">
+</head>
+<body>
+  <main class="faq-wrapper">
+    <header class="top-bar">
+      <div>
+        <a class="back-link" href="index.html">← Retour à JFEJ School</a>
+        <h1>FAQ — JFEJ School</h1>
+      </div>
+      <button id="themeToggle" class="btn" type="button" aria-pressed="false">🌙 Mode sombre</button>
+    </header>
+
+    <section class="controls" aria-label="Recherche et filtres de la FAQ">
+      <label class="visually-hidden" for="faqSearch">Rechercher dans la FAQ</label>
+      <input id="faqSearch" class="search-input" type="search" placeholder="Rechercher une question (connexion, compte démo, messages, thème, localStorage…)" aria-label="Rechercher dans la FAQ">
+      <div class="filters-row">
+        <div class="categories" aria-label="Catégories de la FAQ">
+          <button class="cat-btn active" data-category="all" type="button" aria-pressed="true">Toutes</button>
+          <button class="cat-btn" data-category="general" type="button" aria-pressed="false">Général</button>
+          <button class="cat-btn" data-category="compte" type="button" aria-pressed="false">Compte</button>
+          <button class="cat-btn" data-category="fonctions" type="button" aria-pressed="false">Fonctionnalités</button>
+          <button class="cat-btn" data-category="technique" type="button" aria-pressed="false">Technique</button>
+        </div>
+        <div class="actions-group">
+          <button id="expandAll" class="btn" type="button">Tout ouvrir</button>
+          <button id="collapseAll" class="btn" type="button">Tout fermer</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="faqList" aria-label="Questions fréquentes">
+      <article class="faq-item open" data-category="general">
+        <h2><button class="faq-question" type="button" aria-expanded="true"><span class="faq-q-left"><span class="badge">Général</span><span>Qu’est-ce que JFEJ School ?</span></span><span class="chevron" aria-hidden="true">▾</span></button></h2>
+        <div class="faq-answer"><p>JFEJ School est une maquette de réseau social scolaire destinée aux lycéens. Elle permet de présenter le lycée, consulter les clubs de spécialités, suivre le mur d’actualités et échanger avec des camarades.</p></div>
+      </article>
+
+      <article class="faq-item" data-category="compte">
+        <h2><button class="faq-question" type="button" aria-expanded="false"><span class="faq-q-left"><span class="badge">Compte</span><span>Comment tester la connexion rapidement avec un compte démo ?</span></span><span class="chevron" aria-hidden="true">▾</span></button></h2>
+        <div class="faq-answer">
+          <p>Utilise les identifiants de test suivants :</p>
+          <div class="demo-box">
+            <div><strong>E-mail :</strong> <code id="demoEmail">eleve@jfej.fr</code></div>
+            <div><strong>Mot de passe :</strong> <code id="demoPass">jfej2026</code></div>
+            <button id="copyDemoBtn" class="btn btn-primary" type="button">Copier les identifiants</button>
+            <span id="copyStatus" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item" data-category="compte">
+        <h2><button class="faq-question" type="button" aria-expanded="false"><span class="faq-q-left"><span class="badge">Compte</span><span>Comment fonctionnent l'inscription et la session utilisateur ?</span></span><span class="chevron" aria-hidden="true">▾</span></button></h2>
+        <div class="faq-answer"><p>Après inscription ou connexion via <code>auth.js</code>, les informations de compte sont enregistrées dans <code>localStorage</code>, tandis que l'utilisateur actif est conservé dans <code>sessionStorage</code> avant la redirection vers l'espace connecté (<code>Mon compte.html</code>).</p></div>
+      </article>
+
+      <article class="faq-item" data-category="fonctions">
+        <h2><button class="faq-question" type="button" aria-expanded="false"><span class="faq-q-left"><span class="badge">Fonctionnalités</span><span>Les messages, la recherche et l'ajout d'amis sont-ils en temps réel ?</span></span><span class="chevron" aria-hidden="true">▾</span></button></h2>
+        <div class="faq-answer"><p>Non. Comme il s'agit d'une interface front-end sans serveur, la recherche, les conversations et les amis sont simulés localement dans le navigateur par <code>The_Site.js</code>. Les échanges ne sont pas transmis à d'autres utilisateurs.</p></div>
+      </article>
+
+      <article class="faq-item" data-category="fonctions">
+        <h2><button class="faq-question" type="button" aria-expanded="false"><span class="faq-q-left"><span class="badge">Fonctionnalités</span><span>Comment fonctionne le thème sombre sur la plateforme ?</span></span><span class="chevron" aria-hidden="true">▾</span></button></h2>
+        <div class="faq-answer"><p>Le thème de l'application connectée est enregistré dans <code>localStorage</code> sous la clé <code>JFEJ-theme</code>. La FAQ partage ce réglage pour conserver le même thème entre les pages.</p></div>
+      </article>
+
+      <article class="faq-item" data-category="technique">
+        <h2><button class="faq-question" type="button" aria-expanded="false"><span class="faq-q-left"><span class="badge">Technique</span><span>Faut-il un serveur ou un framework pour lancer le projet ?</span></span><span class="chevron" aria-hidden="true">▾</span></button></h2>
+        <div class="faq-answer"><p>Aucune bibliothèque ni aucun framework n'est requis : le projet utilise HTML, CSS et JavaScript vanilla. Tu peux ouvrir <code>JFEJ/HTML/index.html</code> directement ou lancer <code>python3 -m http.server 8000</code> à la racine pour servir les fichiers localement.</p></div>
+      </article>
+    </section>
+
+    <p id="emptyState" class="empty-state" role="status" aria-live="polite">Aucune question ne correspond à ta recherche ou à ce filtre.</p>
+  </main>
+  <script src="../JS/faq.js" defer></script>
+</body>
+</html>
