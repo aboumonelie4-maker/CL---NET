@@ -58,14 +58,13 @@
       <div class="clubs-grid">
         <!-- Spécialités Scientifiques -->
 
-        
-        <article class="club-card">
+        <article class="club-card club-card--math">
           <div class="club-header">
             <h2>Mathématique</h2>
             <button class="club-dropdown-trigger" aria-label="Options du club">⋮</button>
           </div>
           <p>L'art du raisonnement pur au service des sciences.</p>
-          
+
           <div class="club-dropdown-panel">
             <a href="#" class="club-dropdown-link">1️⃣Classe de 1ère </a>
             <a href="#" class="club-dropdown-link">⌛Classe de Terminale </a>
@@ -73,13 +72,13 @@
           </div>
         </article>
 
-        <article class="club-card">
+        <article class="club-card club-card--physics">
           <div class="club-header">
             <h2>Physique</h2>
             <button class="club-dropdown-trigger" aria-label="Options du club">⋮</button>
           </div>
           <p>Déchiffrer les lois fondamentales et les métamorphoses de la matière.</p>
-          
+
           <div class="club-dropdown-panel">
             <a href="#" class="club-dropdown-link">1️⃣Classe de 1ère </a>
             <a href="#" class="club-dropdown-link">⌛Classe de Terminale </a>
@@ -87,13 +86,13 @@
           </div>
         </article>
 
-        <article class="club-card">
+        <article class="club-card club-card--svt">
           <div class="club-header">
             <h2>Science de la Vie et de la Terre</h2>
             <button class="club-dropdown-trigger" aria-label="Options du club">⋮</button>
           </div>
           <p>Élucider les mécanismes de la vie, de la molécule à l'écosystème.</p>
-          
+
           <div class="club-dropdown-panel">
             <a href="#" class="club-dropdown-link">1️⃣Classe de 1ère </a>
             <a href="#" class="club-dropdown-link">⌛Classe de Terminale </a>
@@ -101,7 +100,7 @@
           </div>
         </article>
 
-        <article class="club-card">
+        <article class="club-card club-card--nsi">
           <div class="club-header">
             <h2> Numérique et Sciences Informatiques (NSI) </h2>
             <button class="club-dropdown-trigger" aria-label="Options du club">⋮</button>
@@ -115,7 +114,7 @@
           </div>
         </article>
 
-        <article class="club-card">
+        <article class="club-card club-card--hggsp">
           <div class="club-header">
             <h2> Histoire-Géographie, Géopolitique et Sciences Politiques(HGGSP) </h2>
             <button class="club-dropdown-trigger" aria-label="Options du club">⋮</button>
@@ -129,7 +128,7 @@
           </div>
         </article>
 
-       <article class="club-card">
+        <article class="club-card club-card--ses">
           <div class="club-header">
             <h2> Sciences Économiques et Sociales (SES) </h2>
             <button class="club-dropdown-trigger" aria-label="Options du club">⋮</button>
@@ -143,7 +142,7 @@
           </div>
         </article>
 
-        <article class="club-card">
+        <article class="club-card club-card--hlp">
           <div class="club-header">
             <h2> Humanités, Littérature et Philosophie (HLP) </h2>
             <button class="club-dropdown-trigger" aria-label="Options du club">⋮</button>
@@ -157,7 +156,7 @@
           </div>
         </article>
 
-        <article class="club-card">
+        <article class="club-card club-card--llcer">
           <div class="club-header">
             <h2> Langues, littératures et cultures étrangères et régionales (LLCER - Anglais) </h2>
             <button class="club-dropdown-trigger" aria-label="Options du club">⋮</button>
@@ -170,27 +169,25 @@
             <a href="#" class="club-dropdown-link">📅 Événements</a>
           </div>
         </article>
-
-
       </div>
     </section>
   </main>
 
   <script src="../JS/navigation.js"></script>
   <script src="../JS/interactive.js"></script>
-    <script>
+  <script>
     // Dropdown functionality
     document.querySelectorAll('.club-dropdown-trigger').forEach(trigger => {
       trigger.addEventListener('click', function(e) {
         e.stopPropagation();
         const card = this.closest('.club-card');
         const panel = card.querySelector('.club-dropdown-panel');
-        
+
         // Close other panels
         document.querySelectorAll('.club-dropdown-panel').forEach(p => {
           if (p !== panel) p.classList.remove('active');
         });
-        
+
         // Toggle current panel
         panel.classList.toggle('active');
       });
