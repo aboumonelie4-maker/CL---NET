@@ -55,10 +55,11 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const applyTheme = (isDark) => {
-    document.body.classList.toggle('dark-mode', isDark);
-    themeToggle.textContent = isDark ? '☀️ Mode clair' : '🌙 Mode sombre';
-    themeToggle.setAttribute('aria-pressed', String(isDark));
-  };
+  document.documentElement.classList.toggle('dark-mode', isDark); // couleurs
+  document.body.classList.toggle('dark-mode', isDark);
+  themeToggle.textContent = isDark ? '☀️ Mode clair' : '🌙 Mode sombre';
+  themeToggle.setAttribute('aria-pressed', String(isDark));
+};
   applyTheme(localStorage.getItem('JFEJ-theme') === 'dark');
   themeToggle.addEventListener('click', () => {
     const nextDark = !document.body.classList.contains('dark-mode');
